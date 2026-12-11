@@ -1,0 +1,71 @@
+seed: 42
+jax_enable_x64: true
+num_envs: 128
+physics:
+  integration_dt_s: 10.0
+  control_dt_s: 300.0
+  include_j2: true
+  include_drag: true
+  atmosphere:
+    model: nrlmsise00
+    rho_ref_kg_m3: 3.725e-12
+    h_ref_m: 400000.0
+    scale_height_m: 58515.0
+    min_valid_altitude_m: 150000.0
+    max_valid_altitude_m: 1000000.0
+    epoch_utc: '2024-01-01T12:00:00'
+    f107: 150.0
+    f107a: 145.0
+    ap7:
+    - 8.0
+    - 8.0
+    - 8.0
+    - 8.0
+    - 8.0
+    - 8.0
+    - 8.0
+    geomagnetic_activity: -1
+    workers: 0
+    start_method: forkserver
+satellite:
+  initial_mass_kg: 10.0
+  dry_mass_kg: 9.0
+  drag_area_m2: 0.05
+  cd: 2.2
+  max_thrust_N: 0.001
+  isp_s: 1500.0
+orbit:
+  nominal_altitude_m: 350000.0
+  eccentricity: 0.0001
+  inclination_deg: 51.6
+  randomize_initial_conditions: true
+  semimajor_axis_sigma_m: 100.0
+  eccentricity_sigma: 2.0e-05
+  inclination_sigma_deg: 0.01
+env:
+  max_episode_steps: 288
+  min_altitude_m: 200000.0
+reward:
+  mode: energy
+  a_error_scale_m: 100.0
+  e_scale: 0.005
+  fuel_scale_kg: 1.0e-05
+  w_a: 1.0
+  w_e: 0.01
+  w_fuel: 0.01
+training:
+  rollout_steps: 16
+  updates: 100
+  ppo_epochs: 4
+  minibatch_size: 1024
+  hidden_size: 64
+  learning_rate: 0.0003
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  value_coefficient: 0.5
+  entropy_coefficient: 0.001
+  eval_steps: 288
+  eval_policies:
+  - ppo
+  - zero_thrust
